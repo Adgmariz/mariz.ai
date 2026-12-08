@@ -5,7 +5,7 @@ import { PostHogProvider } from './providers'
 const site = 'https://mariz.ai'
 const titulo = 'Mariz AI · Agentes e produtos com inteligência artificial'
 const descricao =
-  'A Mariz AI é uma empresa de tecnologia que cria agentes de inteligência artificial, automações e sites para empresas, de pequenos negócios a sistemas sob medida.'
+  'A Mariz AI é uma empresa de tecnologia que cria agentes de inteligência artificial, automações e sites, de pequenos negócios a sistemas sob medida.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
