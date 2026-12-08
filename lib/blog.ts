@@ -82,16 +82,69 @@ const marked = new Marked({
   },
 })
 
+// Quadro do autor: entra no lugar da linha "*Por Alexis Mariz, da Mariz AI. Preços ...*" (primeiro parágrafo depois do
+// título). A frase dos preços continua vindo do .md; a data vem do cabeçalho (atualizado / atualizadoTexto).
+function quadroDoAutor(a: Artigo, linhaAutor: string): string {
+  const texto = linhaAutor.replace(/<[^>]+>/g, '').trim()
+  const precos = texto.replace(/^Por [^.]*\.\s*/, '') // "Preços de mercado conferidos em ..."
+  return `<div class="autor">
+<span class="autorFoto"><img src="/alexis_formatura.jpeg" alt="Alexis Mariz" width="254" height="452" /></span>
+<div class="autorTexto">
+<strong>Por ${a.autor}</strong>
+<span>Cientista da computação pela UFMG · Mariz AI</span>
+<span class="autorData">Atualizado em <time datetime="${a.atualizado}">${a.atualizadoTexto}</time></span>${precos ? `\n<span class="autorPrecos">${precos}</span>` : ''}
+</div>
+</div>`
+}
+
+// Infográfico "O trabalho invisível de pôr um site no ar": entra logo depois da lista com esse trabalho, na seção de IA.
+const TRABALHO_INVISIVEL = [
+  'Comprar o domínio e deixar no seu nome',
+  'Configurar o DNS (apontar o domínio para o site)',
+  'Ativar o HTTPS, o cadeado de site seguro',
+  'Escolher e pagar a hospedagem',
+  'Ajustar a versão do celular',
+  'Deixar o site rápido no 4G',
+  'Cadastrar o site no Google e no Bing',
+  'Escrever textos que fazem a pessoa chamar',
+  'Botão do WhatsApp no lugar certo',
+  'Ajustes e manutenção',
+  'Renovar o domínio todo ano',
+]
+
+function infograficoTrabalhoInvisivel(): string {
+  const linhas = TRABALHO_INVISIVEL.map(
+    (t) =>
+      `<li><span class="infoTarefa">${t}</span><span class="infoVoce">você faz</span><span class="infoEquipe">a equipe faz</span></li>`,
+  ).join('')
+  return `<figure class="infografico" aria-labelledby="info-titulo">
+<figcaption id="info-titulo"><strong>O trabalho invisível de pôr um site no ar</strong><span>Quem faz cada tarefa: se você fizer sozinho, com uma ferramenta ou com IA, ou com a Mariz AI.</span></figcaption>
+<div class="infoCabecalho" aria-hidden="true"><span></span><span>Se você fizer sozinho</span><span>Com a Mariz AI</span></div>
+<ul>${linhas}</ul>
+<p class="infoRodape">Sozinho: ${TRABALHO_INVISIVEL.length} tarefas suas. Com a Mariz AI: você conta o básico e aprova.</p>
+</figure>`
+}
+
 export function htmlDoArtigo(a: Artigo): string {
   let html = marked.parse(a.markdown, { async: false }) as string
-  // Data de atualização logo depois da linha do autor (primeiro parágrafo depois do título).
   const fimH1 = html.indexOf('</h1>')
-  const fimP = html.indexOf('</p>', fimH1)
-  if (fimH1 >= 0 && fimP >= 0) {
-    const data = `<p class="data">Atualizado em <time datetime="${a.atualizado}">${a.atualizadoTexto}</time></p>`
-    html = html.slice(0, fimP + 4) + data + html.slice(fimP + 4)
+  if (fimH1 >= 0) {
+    const ini = html.indexOf('<p>', fimH1)
+    const fim = html.indexOf('</p>', ini)
+    const linha = ini >= 0 && fim >= 0 ? html.slice(ini + 3, fim) : ''
+    if (/^<em>Por /.test(linha)) html = html.slice(0, ini) + quadroDoAutor(a, linha) + html.slice(fim + 4)
+    else html = html.slice(0, fimH1 + 5) + quadroDoAutor(a, '') + html.slice(fimH1 + 5)
+  }
+  const ancora = html.indexOf('trabalho invisível de pôr um site no ar')
+  if (ancora >= 0) {
+    const fimLista = html.indexOf('</ul>', ancora)
+    if (fimLista >= 0) html = html.slice(0, fimLista + 5) + infograficoTrabalhoInvisivel() + html.slice(fimLista + 5)
   }
   return html
+}
+
+export function utm(slug: string, conteudo: string): string {
+  return `https://seusite.mariz.ai/?utm_source=blog&utm_medium=organico&utm_campaign=${slug}&utm_content=${conteudo}`
 }
 
 // Perguntas do FAQ: parágrafos "**Pergunta**\nResposta" depois de "## Perguntas frequentes".

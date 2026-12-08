@@ -1,6 +1,10 @@
 import { IBM_Plex_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import Link from 'next/link'
+import type { Viewport } from 'next'
 import './blog.css'
+
+// viewport-fit=cover: a barra fixa do celular usa a safe-area do iPhone.
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' }
 
 const texto = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--fonte-texto' })
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--fonte-mono' })

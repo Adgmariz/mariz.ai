@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { SITE, htmlDoArtigo, jsonLd, lerArtigo, listarArtigos, perguntasDoArtigo } from '@/lib/blog'
+import { SITE, htmlDoArtigo, jsonLd, lerArtigo, listarArtigos, perguntasDoArtigo, utm } from '@/lib/blog'
+import BarraPrevia from '../BarraPrevia'
 
 export const dynamicParams = false
 
@@ -28,8 +29,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       publishedTime: a.publicado,
       modifiedTime: a.atualizado,
       authors: [SITE],
-      images: [{ url: '/alexis_formatura.jpeg', alt: 'Alexis Mariz na formatura em Ciência da Computação, UFMG' }],
     },
+    twitter: { card: 'summary_large_image', title: a.tituloSeo, description: a.descricao },
   }
 }
 
@@ -71,12 +72,24 @@ export default function PaginaArtigo({ params }: { params: { slug: string } }) {
     ],
   }
   return (
-    <main className="blogColuna">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(dados) }} />
-      <nav className="voltar">
-        <Link href="/">← Mariz AI</Link> <span>/</span> <Link href="/blog">Blog</Link>
-      </nav>
-      <article className="artigo" dangerouslySetInnerHTML={{ __html: htmlDoArtigo(a) }} />
+    <main className="blogGrade">
+      <div className="blogTexto">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(dados) }} />
+        <nav className="voltar">
+          <Link href="/">← Mariz AI</Link> <span>/</span> <Link href="/blog">Blog</Link>
+        </nav>
+        <article className="artigo" dangerouslySetInnerHTML={{ __html: htmlDoArtigo(a) }} />
+      </div>
+      <aside className="lateral" aria-label="Prévia grátis">
+        <div className="lateralCaixa">
+          <strong>Veja o seu site pronto antes de pagar</strong>
+          <p>A gente monta uma prévia grátis do seu site.</p>
+          <a className="botao" href={utm(a.slug, 'previa-lateral')}>
+            Quero ver a prévia
+          </a>
+        </div>
+      </aside>
+      <BarraPrevia href={utm(a.slug, 'previa-barra')} />
     </main>
   )
 }
