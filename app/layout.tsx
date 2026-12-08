@@ -3,9 +3,9 @@ import './globals.css'
 import { PostHogProvider } from './providers'
 
 const site = 'https://mariz.ai'
-const titulo = 'Alexis Mariz · Mariz AI'
+const titulo = 'Mariz AI · Agentes e produtos com inteligência artificial'
 const descricao =
-  'Alexis Mariz, cientista da computação pela UFMG, constrói produtos e agentes com inteligência artificial na Mariz AI.'
+  'A Mariz AI é uma empresa de tecnologia que cria agentes de inteligência artificial, automações e sites para empresas, de pequenos negócios a sistemas sob medida.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
