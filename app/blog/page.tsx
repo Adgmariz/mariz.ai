@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { listarArtigos } from '@/lib/blog'
 
 const titulo = 'Blog da Mariz AI'
-const descricao = 'Artigos da Mariz AI sobre sites, presença no Google e tecnologia para pequenos negócios e profissionais liberais.'
+const descricao =
+  'Artigos da Mariz AI sobre agentes de IA, aplicativos, software, SaaS, automações e sites para empresas, do pequeno negócio ao sistema completo.'
 
 export const metadata: Metadata = {
   title: titulo,
