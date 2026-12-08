@@ -3,6 +3,7 @@
 import { IBM_Plex_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import { useCallback, useEffect, useState } from 'react'
 import s from './inicio.module.css'
+import { BotaoCookies } from './BotaoCookies'
 
 const texto = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--fonte-texto' })
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--fonte-mono' })
@@ -160,7 +161,7 @@ export default function Home() {
             Mariz AI
           </div>
           <span>
-            © {new Date().getFullYear()} · MARIZ TECNOLOGIA E INTELIGENCIA ARTIFICIAL LTDA · CNPJ 65.123.113/0001-20
+            © {new Date().getFullYear()} · MARIZ TECNOLOGIA E INTELIGENCIA ARTIFICIAL LTDA · CNPJ 65.123.113/0001-20 · <BotaoCookies />
           </span>
         </div>
       </footer>

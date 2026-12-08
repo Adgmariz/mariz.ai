@@ -1,0 +1,88 @@
+.pagina {
+  --azul: #0033a0;
+  --tinta: #0f1420;
+  --suave: #5a6272;
+  --borda: #e3e7f0;
+  font-family: var(--fonte-texto), system-ui, sans-serif;
+  color: var(--tinta);
+  min-height: 100vh;
+  padding-bottom: 140px; /* espaço do aviso de cookies */
+}
+
+.topo {
+  background: var(--azul);
+  padding: 20px 32px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.texto {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.texto h1 {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.data {
+  color: var(--suave);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.texto h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 36px 0 10px;
+}
+
+.texto p,
+.texto li {
+  margin-bottom: 12px;
+}
+
+.texto ul {
+  padding-left: 20px;
+}
+
+.texto a {
+  color: var(--azul);
+}
+
+.texto code {
+  font-size: 0.9em;
+  background: #f3f5fa;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+
+@media (max-width: 760px) {
+  .topo {
+    padding: 18px 20px;
+  }
+
+  .texto {
+    padding-top: 32px;
+  }
+
+  .texto h1 {
+    font-size: 32px;
+  }
+}
