@@ -277,7 +277,6 @@
 
 .artigo table {
   border-collapse: collapse;
-  min-width: 720px;
   width: 100%;
   font-size: 15px;
   line-height: 1.5;
@@ -370,5 +369,12 @@
   }
   .artigo .botoes {
     flex-direction: column;
+  }
+}
+
+/* Abaixo da largura da coluna, a tabela mantém largura legível e rola na horizontal. */
+@media (max-width: 760px) {
+  .artigo table {
+    min-width: 680px;
   }
 }
