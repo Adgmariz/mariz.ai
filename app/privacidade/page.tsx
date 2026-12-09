@@ -74,11 +74,7 @@ export default function Privacidade() {
         <h2>Contato</h2>
         <p>
           MARIZ TECNOLOGIA E INTELIGENCIA ARTIFICIAL LTDA, CNPJ 65.123.113/0001-20. Dúvidas sobre os seus dados:
-          mande uma mensagem para{' '}
-          <a href="https://www.instagram.com/oficialmariz.ai/" target="_blank" rel="noopener noreferrer">
-            @oficialmariz.ai
-          </a>{' '}
-          no Instagram.
+          escreva para <a href="mailto:alexis@mariz.ai">alexis@mariz.ai</a>.
         </p>
       </article>
     </main>
