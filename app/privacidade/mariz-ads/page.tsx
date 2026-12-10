@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Política de Privacidade dos aplicativos · Mariz AI',
   description: 'Quais dados o aplicativo Mariz Ads acessa nas APIs da Meta, para quê e como pedir a exclusão.',
   robots: { index: false, follow: true },
-  alternates: { canonical: '/privacidade/apps' },
+  alternates: { canonical: '/privacidade/mariz-ads' },
 }
 
 const texto = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '600', '700', '800'], variable: '--fonte-texto' })
